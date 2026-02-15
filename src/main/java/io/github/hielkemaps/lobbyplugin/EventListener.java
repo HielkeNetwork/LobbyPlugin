@@ -5,7 +5,6 @@ import io.github.hielkemaps.lobbyplugin.wrapper.PlayerWrapper;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
-import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.*;
 import org.bukkit.block.Block;
@@ -17,8 +16,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.*;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 public class EventListener implements Listener {
@@ -150,7 +149,7 @@ public class EventListener implements Listener {
     public void OnPlayerInteract(PlayerInteractEvent e) {
         if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock().getType() == Material.CHEST) {
             Chest chest = (Chest) e.getClickedBlock().getState();
-            if(chest.getLock().equals("shop")){
+            if(chest.getPersistentDataContainer().has(Main.SHOP_KEY, PersistentDataType.BOOLEAN)){
                 e.getPlayer().performCommand("shop");
                 e.setCancelled(true);
             }
