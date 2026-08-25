@@ -113,6 +113,12 @@ public class EventListener implements Listener {
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent e) {
         e.quitMessage(null);
+
+        // Dismount the player so vehicles don't get stuck with a disconnected rider (from DismountOnDisconnect)
+        Player player = e.getPlayer();
+        if (player.isInsideVehicle() && player.getVehicle() != null) {
+            player.getVehicle().eject();
+        }
     }
 
     @EventHandler

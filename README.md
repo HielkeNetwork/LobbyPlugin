@@ -11,6 +11,7 @@ A small Paper plugin that powers the lobby on the **Hielke Maps** network. It ke
 - A custom welcome message is shown on join, with clickable links to the [website](https://hielkemaps.com) and [Discord](https://discord.gg/6RzKxbH).
 - Players never take damage; any fire on a player is extinguished immediately.
 - Farmland cannot be trampled.
+- Players are dismounted from any vehicle when they disconnect.
 - Adventure-mode players cannot interact with decorative blocks: flower pots, wooden doors, wooden trapdoors and sweet berry bushes.
 
 ### Double jump
