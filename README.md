@@ -9,6 +9,9 @@ A small Paper plugin that powers the lobby on the **Hielke Maps** network. It ke
 - Hunger is disabled; food level is always kept at 20.
 - Default join/quit messages are hidden.
 - A custom welcome message is shown on join, with clickable links to the [website](https://hielkemaps.com) and [Discord](https://discord.gg/6RzKxbH).
+- Players never take damage; any fire on a player is extinguished immediately.
+- Farmland cannot be trampled.
+- Adventure-mode players cannot interact with decorative blocks: flower pots, wooden doors, wooden trapdoors and sweet berry bushes.
 
 ### Double jump
 Every player can double jump. Pressing the jump key twice in the air launches the player forward and upward, with a cloud particle burst and a bat-takeoff sound. Double jump recharges as soon as the player touches the ground.

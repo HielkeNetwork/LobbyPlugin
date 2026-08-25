@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.player.*;
 import org.bukkit.persistence.PersistentDataType;
@@ -152,6 +153,44 @@ public class EventListener implements Listener {
             if(chest.getPersistentDataContainer().has(Main.SHOP_KEY, PersistentDataType.BOOLEAN)){
                 e.getPlayer().performCommand("shop");
                 e.setCancelled(true);
+            }
+        }
+    }
+
+    // Prevent adventure-mode players from interacting with decorative blocks (from NoBlockInteract)
+    @EventHandler
+    public void onBlockInteract(PlayerInteractEvent e) {
+        Block block = e.getClickedBlock();
+        if (block == null) return;
+        if (e.getPlayer().getGameMode() != GameMode.ADVENTURE) return;
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+
+        Material type = block.getType();
+        if (Tag.FLOWER_POTS.isTagged(type)
+                || Tag.WOODEN_TRAPDOORS.isTagged(type)
+                || Tag.WOODEN_DOORS.isTagged(type)
+                || type == Material.SWEET_BERRY_BUSH) {
+            e.setCancelled(true);
+        }
+    }
+
+    // Prevent farmland from being trampled (from NoFarmTrample)
+    @EventHandler
+    public void onFarmTrample(PlayerInteractEvent e) {
+        if (e.getAction() != Action.PHYSICAL || !e.hasBlock()) return;
+        Block block = e.getClickedBlock();
+        if (block != null && block.getType() == Material.FARMLAND) {
+            e.setCancelled(true);
+        }
+    }
+
+    // Players never take damage (from NoPlayerDamage)
+    @EventHandler
+    public void onPlayerDamage(EntityDamageEvent e) {
+        if (e.getEntity() instanceof Player player) {
+            e.setCancelled(true);
+            if (player.getFireTicks() > 0) {
+                player.setFireTicks(0);
             }
         }
     }
