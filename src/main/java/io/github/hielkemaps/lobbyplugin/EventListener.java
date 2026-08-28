@@ -129,7 +129,7 @@ public class EventListener implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)   // lets other plugins (HielkeEmotes freeze) veto the double jump
     public void onDoubleJump(PlayerToggleFlightEvent event) {
         Player player = event.getPlayer();
         PlayerWrapper playerWrapper = PlayerManager.getPlayer(player);
@@ -157,8 +157,8 @@ public class EventListener implements Listener {
         if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock().getType() == Material.CHEST) {
             Chest chest = (Chest) e.getClickedBlock().getState();
             if(chest.getPersistentDataContainer().has(Main.SHOP_KEY, PersistentDataType.BOOLEAN)){
-                e.getPlayer().performCommand("shop");
                 e.setCancelled(true);
+                Main.getShopGui().open(e.getPlayer());
             }
         }
     }

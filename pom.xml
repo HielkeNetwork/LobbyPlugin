@@ -6,7 +6,7 @@
 
     <groupId>io.github.hielkemaps</groupId>
     <artifactId>LobbyPlugin</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -24,6 +24,20 @@
             <artifactId>commandapi-bukkit-core</artifactId>
             <version>12.0.0</version>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.luckperms</groupId>
+            <artifactId>api</artifactId>
+            <version>5.4</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <!-- our fork's build (../HMCCosmetics, branch hielke); only the api.events package is used -->
+            <groupId>com.hibiscusmc</groupId>
+            <artifactId>HMCCosmeticsRemapped</artifactId>
+            <version>2.9.2</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../HMCCosmetics/build/libs/HMCCosmeticsRemapped-2.9.2.jar</systemPath>
         </dependency>
     </dependencies>
 

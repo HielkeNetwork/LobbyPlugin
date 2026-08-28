@@ -4,3 +4,72 @@ launchpad:
   strength:
     forward: 3.0
     upward: 1.2
+
+# Shop menu (/shop, or right-click a chest marked with /lobbyplugin setshop).
+# Ported from the UltimateGUI "shop" GUI.
+shop:
+  # CraftEngine MiniMessage tags (<image:ns:id>, <shift:N>) when CraftEngine is installed; ItemsAdder :placeholders: otherwise.
+  title: "<shift:-16><image:hielkemaps:menu>"
+  rows: 6
+  buttons:
+    # Each button: slots (0-53), item (Material or CraftEngine/ItemsAdder id), name/lore (& colour codes),
+    # close (close the menu), sound/volume/pitch, messages (MiniMessage),
+    # player-commands / console-commands (without leading '/'; %player_name% is replaced).
+    rank:
+      slots: [5, 6, 7, 8, 14, 15, 16, 17, 23, 24, 25, 26]
+      item: "hielkemaps:empty"
+      name: "&fBuy Rank!"
+      close: true
+      sound: block.note_block.bit
+      volume: 1.0
+      pitch: 2.0
+      messages:
+        - "<bold>Webstore:</bold> <aqua><click:open_url:'https://store.hielkemaps.com'><hover:show_text:'Click to visit!'>[store.hielkemaps.com]</hover></click></aqua>"
+    crate:
+      slots: [11]
+      item: CHEST
+      name: "&e&lItem Crate"
+      lore:
+        - "&r&fCost: 250 Parcoins"
+      close: true
+      sound: ui.button.click
+      volume: 1.0
+      pitch: 2.0
+      console-commands:
+        - "uc treasure %player_name%"
+    wardrobe:
+      slots: [32, 33, 34, 35, 41, 42, 43, 44]
+      item: "hielkemaps:empty"
+      name: "&fOpen Wardrobe"
+      close: false
+      sound: ui.button.click
+      volume: 1.0
+      pitch: 2.0
+      player-commands:
+        - "wardrobe"
+
+# /wardrobe [player] (also the shop's "Open Wardrobe" button and UltraCosmetics' main-menu button, which runs
+# "wardrobe %player%" from console). Players need `permission` (grant it to VIP+ in LuckPerms); the HMCCosmetics
+# command then runs from console so players need no hmccosmetics.* permissions.
+wardrobe:
+  # who may open the wardrobe (/wardrobe, shop button). Empty = everyone.
+  permission: ""
+  no-permission-message: ""
+  # who may actually equip cosmetics (checked on every equip, in and out of the wardrobe). Empty = everyone.
+  equip-permission: "lobbyplugin.wardrobe"
+  equip-no-permission-message: "<red>Equipping cosmetics is for <gold>VIP</gold> and up! Get a rank at <aqua><click:open_url:'https://store.hielkemaps.com'><hover:show_text:'Click to visit!'>store.hielkemaps.com</hover></click></aqua>"
+  console-commands:
+    - "cosmetic wardrobes default %player_name%"
+
+# /lobbyplugin migratecosmetics (one-off, LuckPerms): cosmeticscore.user.cosmetics.seeingui.<old> -> hielkemaps.cosmetic.<new>
+# for every user and group. `ids` lists renamed ids (everything else keeps its id); `drop` lists old cosmetics that no
+# longer exist (CosmeticsCore default pack) whose nodes are removed.
+cosmetic-migration:
+  ids:
+    red_black: cat_red
+    amogus_balloon: amogus
+    summer_disco_entity: summer_disco
+    summer_kite_entity: summer_kite
+    summer_kite_colors_entity: summer_kite_colors
+    summer_sun_entity: summer_sun
+  drop: [leather_backpack, red_parrot, squirrel_tail, bee_nest, backpack, snow_fox_sleeping, cowboy_hat, chef_hat, witch_hat]

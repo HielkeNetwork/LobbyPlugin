@@ -1,7 +1,12 @@
 name: LobbyPlugin
 main: io.github.hielkemaps.lobbyplugin.Main
-version: 1.1.0
+version: 1.2.0
 author: Hielke
 api-version: '1.21'
 depend:
   - CommandAPI
+softdepend:
+  - HMCCosmetics
+  - LuckPerms
+  - CraftEngine
+  - ItemsAdder
