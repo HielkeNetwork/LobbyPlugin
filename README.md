@@ -17,6 +17,9 @@ A small Paper plugin that powers the lobby on the **Hielke Maps** network. It ke
 ### Double jump
 Every player can double jump. Pressing the jump key twice in the air launches the player forward and upward, with a cloud particle burst and a bat-takeoff sound. Double jump recharges as soon as the player touches the ground.
 
+### Lobby parkour (`ingame` tag)
+Players with the scoreboard tag `ingame` play like on a normal map: they take damage (including fall damage), have no double jump, can't fly (`/fly` is refused and active flight is turned off) and launch pads don't trigger. Hunger stays off. Dying while tagged respawns the player at their own spawnpoint (set with `/spawnpoint`) and keeps the tag. The tag is removed when the player respawns without a spawnpoint, joins, or uses `/lobby`, so lobby rules apply again.
+
 ### Launch pads
 Stepping on a pressure plate that sits on top of a specific base block launches the player in the direction they are facing, complete with a Breeze sound and gust particles. The plate, base block and launch strength are all configurable (see [Configuration](#configuration)).
 

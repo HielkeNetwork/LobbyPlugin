@@ -125,6 +125,7 @@ public class Main extends JavaPlugin {
                 .executes((sender, args) -> {
                     if (sender instanceof Player player) {
                         player.teleport(player.getWorld().getSpawnLocation().add(0.5,0,0.5));
+                        EventListener.resetToLobby(player);
                     }
                 })
                 .register();

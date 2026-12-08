@@ -2,6 +2,7 @@ package io.github.hielkemaps.lobbyplugin.commands;
 
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.CommandPermission;
+import io.github.hielkemaps.lobbyplugin.EventListener;
 import io.github.hielkemaps.lobbyplugin.wrapper.PlayerManager;
 import io.github.hielkemaps.lobbyplugin.wrapper.PlayerWrapper;
 import net.kyori.adventure.text.Component;
@@ -15,6 +16,10 @@ public class Fly {
                 .executesPlayer((p, args) -> {
 
                     PlayerWrapper wrapper = PlayerManager.getPlayer(p);
+                    if (EventListener.isInGame(p)) {
+                        p.sendMessage(Component.text("You can't fly during parkour!").color(NamedTextColor.RED));
+                        return;
+                    }
 
                     if(wrapper.isCanFly()){
                         wrapper.setCanFly(false);

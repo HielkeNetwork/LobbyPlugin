@@ -12,6 +12,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -22,6 +23,9 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
 public class EventListener implements Listener {
+    /** Scoreboard tag set by lobby parkour. Tagged players play like on a normal map: no lobby rules or perks. */
+    public static final String INGAME_TAG = "ingame";
+
     private final Plugin plugin;
     private Material launchPadPlate;
     private Material launchPadBase;
@@ -31,6 +35,18 @@ public class EventListener implements Listener {
     public EventListener(Plugin plugin) {
         this.plugin = plugin;
         loadConfig();
+    }
+
+    public static boolean isInGame(Player player) {
+        return player.getScoreboardTags().contains(INGAME_TAG);
+    }
+
+    /** Back to the lobby: drop the "ingame" tag so lobby rules (no damage, double jump, /fly) apply again. */
+    public static void resetToLobby(Player player) {
+        player.removeScoreboardTag(INGAME_TAG);
+        if (player.getGameMode() == GameMode.ADVENTURE || player.getGameMode() == GameMode.SURVIVAL) {
+            player.setAllowFlight(true);
+        }
     }
 
     public void loadConfig() {
@@ -51,6 +67,7 @@ public class EventListener implements Listener {
         if (baseBlock.getType() != launchPadBase) return;
 
         Player player = e.getPlayer();
+        if (isInGame(player)) return;
         Vector direction = player.getLocation().getDirection().multiply(launchForward).setY(launchUpward);
         player.setVelocity(direction);
 
@@ -76,8 +93,8 @@ public class EventListener implements Listener {
 
         // Teleport to spawn and set flight
         player.teleport(player.getWorld().getSpawnLocation().add(0.5,0,0.5));
-        player.setAllowFlight(true);
         player.setGameMode(GameMode.ADVENTURE);
+        resetToLobby(player);
 
         Component border = LegacyComponentSerializer.legacyAmpersand()
                 .deserialize("&8&m+---------------***---------------+");
@@ -110,6 +127,21 @@ public class EventListener implements Listener {
         e.joinMessage(null);
     }
 
+    // Dying in lobby parkour respawns the player at their own spawnpoint (checkpoint) and keeps the "ingame" tag.
+    // Without a spawnpoint they respawn at the lobby spawn and lobby rules apply again.
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPlayerRespawn(PlayerRespawnEvent e) {
+        Player player = e.getPlayer();
+        if (isInGame(player)) {
+            Location spawnPoint = player.getRespawnLocation();
+            if (spawnPoint != null) {
+                e.setRespawnLocation(spawnPoint);
+                return;
+            }
+        }
+        resetToLobby(player);
+    }
+
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent e) {
         e.quitMessage(null);
@@ -132,6 +164,7 @@ public class EventListener implements Listener {
     @EventHandler(ignoreCancelled = true)   // lets other plugins (HielkeEmotes freeze) veto the double jump
     public void onDoubleJump(PlayerToggleFlightEvent event) {
         Player player = event.getPlayer();
+        if (isInGame(player)) return;
         PlayerWrapper playerWrapper = PlayerManager.getPlayer(player);
 
         if(!playerWrapper.isCanFly() && player.getGameMode() == GameMode.ADVENTURE){
@@ -147,6 +180,15 @@ public class EventListener implements Listener {
     @EventHandler
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
+        if (isInGame(player)) {
+            // Lobby parkour: no double jump and no /fly (creative/spectator keep their own flight)
+            GameMode mode = player.getGameMode();
+            if (player.getAllowFlight() && (mode == GameMode.ADVENTURE || mode == GameMode.SURVIVAL)) {
+                player.setFlying(false);
+                player.setAllowFlight(false);
+            }
+            return;
+        }
         if(player.isOnGround() && !player.getAllowFlight()) {
             player.setAllowFlight(true);
         }
@@ -190,10 +232,11 @@ public class EventListener implements Listener {
         }
     }
 
-    // Players never take damage (from NoPlayerDamage)
+    // Players never take damage (from NoPlayerDamage), except in lobby parkour ("ingame" tag)
     @EventHandler
     public void onPlayerDamage(EntityDamageEvent e) {
         if (e.getEntity() instanceof Player player) {
+            if (isInGame(player)) return;
             e.setCancelled(true);
             if (player.getFireTicks() > 0) {
                 player.setFireTicks(0);
