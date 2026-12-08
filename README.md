@@ -5,7 +5,7 @@ A small Paper plugin that powers the lobby on the **Hielke Maps** network. It ke
 ## Features
 
 ### Lobby environment
-- Players are teleported to the world spawn and put into **Adventure mode** on join.
+- Players are teleported to the lobby spawn (spawn of the main world, also from other dimensions) and put into **Adventure mode** on join. `/lobby` and respawning without a spawnpoint use the same spawn.
 - Hunger is disabled; food level is always kept at 20.
 - Default join/quit messages are hidden.
 - A custom welcome message is shown on join, with clickable links to the [website](https://hielkemaps.com) and [Discord](https://discord.gg/6RzKxbH).

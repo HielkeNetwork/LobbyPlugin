@@ -35,6 +35,20 @@ public class Main extends JavaPlugin {
             if (!msg.isEmpty()) player.sendMessage(MiniMessage.miniMessage().deserialize(msg));
             return;
         }
+        // The HMCCosmetics wardrobe is in the lobby world and won't open from another dimension (lobby parkour):
+        // bring the player back to the lobby spawn first and open it once they've arrived.
+        if (!player.getWorld().equals(EventListener.lobbyWorld())) {
+            player.teleport(EventListener.lobbySpawn());
+            EventListener.resetToLobby(player);
+            getServer().getScheduler().runTaskLater(this, () -> {
+                if (player.isOnline()) runWardrobeCommands(player);
+            }, 5L);
+            return;
+        }
+        runWardrobeCommands(player);
+    }
+
+    private void runWardrobeCommands(Player player) {
         for (String cmd : getConfig().getStringList("wardrobe.console-commands")) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player_name%", player.getName()));
         }
@@ -124,7 +138,7 @@ public class Main extends JavaPlugin {
                 .withAliases("hub")
                 .executes((sender, args) -> {
                     if (sender instanceof Player player) {
-                        player.teleport(player.getWorld().getSpawnLocation().add(0.5,0,0.5));
+                        player.teleport(EventListener.lobbySpawn());
                         EventListener.resetToLobby(player);
                     }
                 })

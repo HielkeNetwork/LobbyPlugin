@@ -37,6 +37,15 @@ public class EventListener implements Listener {
         loadConfig();
     }
 
+    /** The lobby is the server's main world; other dimensions (lobby parkour) never count as the lobby. */
+    public static World lobbyWorld() {
+        return Bukkit.getWorlds().get(0);
+    }
+
+    public static Location lobbySpawn() {
+        return lobbyWorld().getSpawnLocation().add(0.5, 0, 0.5);
+    }
+
     public static boolean isInGame(Player player) {
         return player.getScoreboardTags().contains(INGAME_TAG);
     }
@@ -92,7 +101,7 @@ public class EventListener implements Listener {
         Player player = e.getPlayer();
 
         // Teleport to spawn and set flight
-        player.teleport(player.getWorld().getSpawnLocation().add(0.5,0,0.5));
+        player.teleport(lobbySpawn());
         player.setGameMode(GameMode.ADVENTURE);
         resetToLobby(player);
 
@@ -139,6 +148,7 @@ public class EventListener implements Listener {
                 return;
             }
         }
+        e.setRespawnLocation(lobbySpawn());
         resetToLobby(player);
     }
 
